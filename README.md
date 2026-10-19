@@ -19,7 +19,7 @@ A foglalás a weboldalon történik és a megadott telefonszámon keresztül leh
 - **Fejléc** - logóval, felhasználó nevével, amire kattintva betölt a felhasználó profilja
 - **Test** - A következő "oldalakat" tölti be javascriptből, attól függően, hogy melyik az aktuális
   -  *Szállások* - felsorolja az összes aktuálisan elérthető szállást
-  -  *Bejelentkezési felület* - bejelentkezni vagy regisztrálni lehet (név, jelszó, telefonszám)
+  -  *Bejelentkezési felület* - bejelentkezni vagy regisztrálni lehet (név, jelszó)
   -  *Felhasználó profilja* - a felhasználó neve, lefoglalt szállásai
   -  *Szállás adatai* - képek, neve, ár, helyszín, szolgáltatások
 - **Lábléc** - a készítők nevei, a képek forrássa
