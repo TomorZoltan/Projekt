@@ -3,7 +3,7 @@ const app = express()
 
 const db = require('./database');
 
-db.query('SELECT * FROM users', (err, results) => {
+db.query('SELECT * FROM felhasznalo', (err, results) => {
     if (err) {
         console.error(err);
         return;
