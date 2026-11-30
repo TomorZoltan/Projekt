@@ -5,7 +5,7 @@ const connection = mysql.createConnection({
     user: 'root',
     password: '',
     database: 'szallaska',
-    port: 8080
+    port: 3306
 });
 
 connection.connect((err) => {
