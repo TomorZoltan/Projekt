@@ -83,7 +83,7 @@ function login(){
          console.log(document.getElementById("login_password").value)
      }
 }
-function register(){
+/*function register(){
     const j = document.getElementById("password")
     if (j.value == document.getElementById("password_again").value) {
         jelszo = j.value;
@@ -105,4 +105,4 @@ function register(){
     }
     profile.push(new_profile)
 
-}
+}*/
