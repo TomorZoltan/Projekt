@@ -66,7 +66,7 @@ function register_load() {
 let jelszo;
 let nev;
 let profile = [];
-/*function login_check(name) {
+function login_check(name) {
     console.log(document.getElementById("login_name").value)
     return name = document.getElementById("login_name").value;
 }
@@ -82,17 +82,23 @@ function login(){
          console.log(profile[login_index].name)
          console.log(document.getElementById("login_password").value)
      }
-}*/
+}
 function register(){
     const j = document.getElementById("password")
     if (j.value == document.getElementById("password_again").value) {
         jelszo = j.value;
         nev = document.getElementById("name").value;
-        console.log(jelszo)
+        document.getElementById("error").style = "visibility: hidden";
+        //TEST
+        window.alert("Sikeres regisztráció")
+     main.innerHTML = login_page;
+
     }
     else{
         document.getElementById("error").style = "visibility: visible";
-    }
+        document.getElementById("password_again").value = "";
+        document.getElementById("password").value = "";
+       }
     const new_profile = {
         name: nev,
         password: jelszo
