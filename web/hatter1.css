@@ -1,0 +1,523 @@
+/* ==========================================================
+   Szálláska – új stíluslap (a régi hatter.css helyére)
+   Ötlet: minden felület egy kis ház – narancs tető, kémény.
+   Márkaszínek a szinek.txt-ből: tenger-kék, tető, fal-krém, kémény
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+    --tenger: #2E86AB;
+    --tenger-melyik: #1B5B77;
+    --tenger-sotet: #134459;
+    --tető: #F4A340;
+    --kemeny: #E8862A;
+    --krem: #FFF6E9;
+    --tinta: #14303F;
+    --tinta-halvany: #4A6472;
+    --hiba: #B3261E;
+
+    --betu-cim: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --betu-szoveg: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* tető méretei: kémény-magasság, tető-magasság, sáv vastagság */
+    --k: 1.1rem;
+    --r: 4.5rem;
+    --t: 1.1rem;
+
+    /* a házikó sziluettje kéménnyel */
+    --haz: polygon(
+        0 calc(var(--k) + var(--r)),
+        50% var(--k),
+        64% calc(var(--k) + var(--r) * 0.28),
+        64% 0,
+        72% 0,
+        72% calc(var(--k) + var(--r) * 0.44),
+        100% calc(var(--k) + var(--r)),
+        100% 100%,
+        0 100%
+    );
+    /* maga a tetősáv (a sziluett pereme + a kémény) */
+    --teto: polygon(
+        0 calc(var(--k) + var(--r)),
+        50% var(--k),
+        64% calc(var(--k) + var(--r) * 0.28),
+        64% 0,
+        72% 0,
+        72% calc(var(--k) + var(--r) * 0.44),
+        100% calc(var(--k) + var(--r)),
+        100% calc(var(--k) + var(--r) + var(--t)),
+        72% calc(var(--k) + var(--r) * 0.44 + var(--t)),
+        64% calc(var(--k) + var(--r) * 0.28 + var(--t)),
+        50% calc(var(--k) + var(--t)),
+        0 calc(var(--k) + var(--r) + var(--t))
+    );
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--tenger-melyik);
+    color: var(--krem);
+    font-family: var(--betu-szoveg);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--tető);
+    color: var(--tinta);
+}
+
+body > br {
+    display: none;
+}
+
+/* A <center> címke miatt a sticky fejléc nem ragadt – így igen */
+center {
+    display: contents;
+}
+
+/* ---------- Fejléc ---------- */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+    text-align: left;
+    background-color: rgba(27, 91, 119, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--tető);
+}
+
+.logo {
+    order: 1;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.header-h1 {
+    order: 2;
+    flex: 1;
+    margin: 0;
+    font-family: var(--betu-cim);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--krem);
+    cursor: pointer;
+}
+
+#felhasznalo_profil {
+    order: 3;
+    margin: 0;
+    padding: 0.55rem 1.2rem;
+    border: 2px solid rgba(255, 246, 233, 0.55);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#felhasznalo_profil:hover {
+    background-color: var(--krem);
+    border-color: var(--krem);
+    color: var(--tinta);
+}
+
+/* ---------- Tartalom ---------- */
+
+main {
+    flex: 1;
+    width: min(100% - 2rem, 74rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem) 0 4.5rem;
+}
+
+h2 {
+    margin: 0 0 1.25rem;
+    font-family: var(--betu-cim);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* Főoldali cím (a szálláslista fölött) */
+main:has(.szallas-grid)::before {
+    content: "Válassz szállást";
+    display: block;
+    max-width: 14ch;
+    margin: 0 0 clamp(1.5rem, 4vw, 2.75rem);
+    font-family: var(--betu-cim);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--krem);
+}
+
+/* ---------- Szálláslista: minden kártya egy kis ház ---------- */
+
+.szallas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: clamp(22rem, 31vw, 28rem);
+    gap: 1.75rem;
+}
+
+/* Az első kártya két oszlopos, így az 5 kártya pontosan kitölt 2 sort */
+.szallas-grid > .kep_felsorolas:first-child {
+    grid-column: span 2;
+}
+
+/* közös "házikó" alap: kártyák és a bejelentkező doboz */
+.kep_felsorolas,
+#login_div {
+    position: relative;
+    clip-path: var(--haz);
+    border-radius: 0 0 1.5rem 1.5rem;
+    overflow: hidden;
+}
+
+.kep_felsorolas::before,
+#login_div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--k) + var(--r) + var(--t));
+    background: linear-gradient(90deg, var(--tető) 0 64%, var(--kemeny) 64% 72%, var(--tető) 72% 100%);
+    clip-path: var(--teto);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.kep_felsorolas {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    list-style: none;
+    background-color: var(--tenger-sotet);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+/* a fotó külön rétegen van, hogy hover-re finoman ráközelíthessen */
+.kep_felsorolas::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--foto) center / cover no-repeat;
+    transition: transform 0.7s ease;
+    z-index: 0;
+}
+
+.kep_felsorolas:hover {
+    transform: translateY(-0.5rem);
+}
+
+.kep_felsorolas:hover::after {
+    transform: scale(1.05);
+}
+
+/* a szállás neve: krém névtábla a ház "kapuja" mellett */
+.kep_felsorolas h3 {
+    position: relative;
+    z-index: 3;
+    margin: 0 0 1.25rem 1.25rem;
+    padding: 0.7rem 1.1rem 0.75rem;
+    max-width: calc(100% - 2.5rem);
+    border-radius: 0.9rem;
+    background-color: var(--krem);
+    color: var(--tinta);
+    font-family: var(--betu-cim);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.kep_felsorolas:hover h3 {
+    background-color: var(--tető);
+}
+
+/* a kártyák képei (a HTML-ben a képek ki vannak kommentezve) */
+.kep_felsorolas:nth-child(1) { --foto: url("./kepek/elso szallas/haz.png"); }
+.kep_felsorolas:nth-child(2) { --foto: url("./kepek/masodik szallas/egeszhaz.png"); }
+.kep_felsorolas:nth-child(3) { --foto: url("./kepek/harmadik szallas/teljeshaz.png"); }
+.kep_felsorolas:nth-child(4) { --foto: url("./kepek/negyedik szallas/teljes.png"); }
+.kep_felsorolas:nth-child(5) { --foto: url("./kepek/otodik szallas/utcai_kep.png"); }
+
+/* Ha valaki mégis <img>-t tesz a kártyába */
+.kep_felsorolas img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Szállás adatlap ---------- */
+
+main:has(#textbox) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-content: start;
+}
+
+main:has(#textbox) > h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    letter-spacing: -0.03em;
+}
+
+/* a szálláshoz tartozó képsáv teljes szélességben */
+main:has(#textbox) > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+    background-color: var(--tenger-sotet);
+    border-bottom: 0.4rem solid var(--tető);
+}
+
+#price {
+    display: inline-block;
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    background-color: var(--tető);
+    color: var(--tinta);
+    font-family: var(--betu-szoveg);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+#textbox {
+    max-width: 50rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 1.25rem;
+    background-color: var(--krem);
+    color: var(--tinta);
+    font-size: 1.1rem;
+    line-height: 1.75;
+}
+
+/* ---------- Bejelentkezés / regisztráció ---------- */
+
+#login_div {
+    width: min(100%, 26rem);
+    margin: clamp(0rem, 2vw, 1rem) auto 0;
+    padding: calc(var(--k) + var(--r) + var(--t) + 1.25rem) 2rem 1.75rem;
+    background-color: var(--krem);
+    color: var(--tinta);
+    text-align: left;
+}
+
+#login_div h2 {
+    margin-bottom: 0.5rem;
+    color: var(--tinta);
+    font-size: 2rem;
+}
+
+:where(#login_div) p {
+    margin: 1rem 0 0.35rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+#login_div input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #C7D5DC;
+    border-radius: 0.8rem;
+    background-color: #fff;
+    color: var(--tinta);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#login_div input:hover {
+    border-color: var(--tenger);
+}
+
+#login_div input:focus {
+    outline: none;
+    border-color: var(--tenger);
+    box-shadow: 0 0 0 4px rgba(46, 134, 171, 0.25);
+}
+
+.login_btn {
+    margin: 1.75rem 0 0;
+    padding: 0.85rem 1rem;
+    border-radius: 999px;
+    background-color: var(--tető);
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.login_btn:hover {
+    background-color: var(--kemeny);
+}
+
+.login_btn:active {
+    transform: translateY(1px);
+}
+
+.register_btn {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-weight: 400;
+    color: var(--tinta-halvany);
+}
+
+.register_btn_2 {
+    color: var(--tenger-melyik);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.register_btn_2:hover {
+    color: var(--kemeny);
+}
+
+#error {
+    margin: 0.9rem 0 0;
+    color: var(--hiba);
+    font-weight: 700;
+    font-size: 0.9rem;
+    visibility: hidden;
+}
+
+/* ---------- Lábléc ---------- */
+
+footer {
+    padding: 1.75rem 1rem 2rem;
+    background-color: var(--tenger-sotet);
+    border-top: 1px solid rgba(255, 246, 233, 0.12);
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 246, 233, 0.9);
+}
+
+footer br {
+    display: none;
+}
+
+footer p {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    color: rgba(255, 246, 233, 0.7);
+}
+
+/* ---------- Billentyűzetes fókusz ---------- */
+
+:focus-visible {
+    outline: 3px solid var(--tető);
+    outline-offset: 3px;
+}
+
+/* ---------- Kisebb képernyők ---------- */
+
+@media (max-width: 900px) {
+    .szallas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: clamp(20rem, 46vw, 27rem);
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --k: 0.9rem;
+        --r: 3.5rem;
+        --t: 0.9rem;
+    }
+
+    .szallas-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 21rem;
+    }
+
+    .szallas-grid > .kep_felsorolas:first-child {
+        grid-column: auto;
+    }
+
+    .header {
+        gap: 0.65rem;
+    }
+
+    .logo {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    #felhasznalo_profil {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    #login_div {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    #textbox {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
