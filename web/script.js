@@ -29,6 +29,7 @@ const regisztralas = () =>{
 })
 }
 
+
 /*document.getElementById("login_btn").addEventListener("click",()=>{
     login()
 })*/
@@ -50,6 +51,9 @@ function main_load() {
 
 function login_load() {
     main.innerHTML = login_page;
+    document.getElementById("login_btn").addEventListener("click", ()=>{
+   login()
+})
 }
 
 function house_load(object) {
@@ -63,21 +67,30 @@ function register_load() {
 }
 
 //Regiszráció
-<<<<<<< HEAD
-import { profile } from "./variables.js";
-console.log(profile);
 
-=======
+let profile = [];
+
+async function loadProfiles() {
+    try {
+        const response = await fetch('http://localhost:3000/api/felhasznalok');
+        profile = await response.json();
+
+        console.log(profile)
+    } catch (error) {
+        console.error('Failed to load profiles:', error);
+    }
+}
+loadProfiles();
+
+
 let jelszo;
 let nev;
-export let profile = [];
->>>>>>> 512f809822741bc29e4a8ec047c7c4cf02cfd3da
-function login_check(name) {
+/*function login_check(name) {
     console.log(document.getElementById("login_name").value)
     return name = document.getElementById("login_name").value;
-}
-/*function login(){
-     let login_index = profile.findIndex(login_check())
+}*/
+function login(){
+     /*let login_index = profile.findIndex(login_check())
      if (login_index == -1) {
         console.log("HIBA")
      }
@@ -87,6 +100,13 @@ function login_check(name) {
         else{
          console.log(profile[login_index].name)
          console.log(document.getElementById("login_password").value)
-     }
-}*/
+     }*/
+    profile.forEach(element => {
+        if (element.nev == document.getElementById("login_name").value) {
+            if (element.jelszo == document.getElementById("login_password").value) {
+                    document.getElementById("felhasznalo_profil").innerHTML = element.nev
+            }
+        }
+    });
+}
 
