@@ -65,12 +65,12 @@ function register_load() {
 //Regiszráció
 let jelszo;
 let nev;
-let profile = [];
+export let profile = [];
 function login_check(name) {
     console.log(document.getElementById("login_name").value)
     return name = document.getElementById("login_name").value;
 }
-function login(){
+/*function login(){
      let login_index = profile.findIndex(login_check())
      if (login_index == -1) {
         console.log("HIBA")
@@ -82,27 +82,5 @@ function login(){
          console.log(profile[login_index].name)
          console.log(document.getElementById("login_password").value)
      }
-}
-/*function register(){
-    const j = document.getElementById("password")
-    if (j.value == document.getElementById("password_again").value) {
-        jelszo = j.value;
-        nev = document.getElementById("name").value;
-        document.getElementById("error").style = "visibility: hidden";
-        //TEST
-        window.alert("Sikeres regisztráció")
-     main.innerHTML = login_page;
-
-    }
-    else{
-        document.getElementById("error").style = "visibility: visible";
-        document.getElementById("password_again").value = "";
-        document.getElementById("password").value = "";
-       }
-    const new_profile = {
-        name: nev,
-        password: jelszo
-    }
-    profile.push(new_profile)
-
 }*/
+
