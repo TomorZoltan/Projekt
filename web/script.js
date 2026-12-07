@@ -89,18 +89,7 @@ let nev;
     console.log(document.getElementById("login_name").value)
     return name = document.getElementById("login_name").value;
 }*/
-function login(){
-     /*let login_index = profile.findIndex(login_check())
-     if (login_index == -1) {
-        console.log("HIBA")
-     }
-     else if (document.getElementById("login_password").value == profile[login_index].password) {
-         document.getElementById("felhasznalo_profil").innerHTML = profile[login_index].name
-        }
-        else{
-         console.log(profile[login_index].name)
-         console.log(document.getElementById("login_password").value)
-     }*/
+const login = ()=>{
     profile.forEach(element => {
         if (element.nev == document.getElementById("login_name").value) {
             if (element.jelszo == document.getElementById("login_password").value) {
