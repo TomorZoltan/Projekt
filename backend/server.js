@@ -1,4 +1,5 @@
 const express = require("express")
+//const cors = require('cors');
 const app = express()
 
 const db = require('./database');
@@ -7,7 +8,7 @@ const username = 'Peter';
 const email = 'peter@gmail.com';
 const jelszo = "123"
 
-db.execute(
+/*db.execute(
     'INSERT INTO felhasznalo (nev, email,jelszo) VALUES (?, ?, ?)',
     [username, email, jelszo],
     (err, results) => {
@@ -18,16 +19,17 @@ db.execute(
 
         console.log('Sikeres beszúrás!', results.insertId);
     }
-);
+);*/
+app.get('/api/felhasznalok', (req, res) => {
+    db.query('SELECT * FROM felhasznalo', (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ error: 'Database error' });
+        }
 
-
-db.query('SELECT * FROM felhasznalo', (err, results) => {
-    if (err) {
-        console.error(err);
-        return;
-    }
-
-    console.log(results);
+        // Send the rows straight to the frontend as JSON
+        res.json(results);
+    });
 });
 
 

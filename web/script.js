@@ -63,9 +63,9 @@ function register_load() {
 }
 
 //Regiszráció
-let jelszo;
-let nev;
-let profile = [];
+import { profile } from "./variables.js";
+console.log(profile);
+
 function login_check(name) {
     console.log(document.getElementById("login_name").value)
     return name = document.getElementById("login_name").value;
