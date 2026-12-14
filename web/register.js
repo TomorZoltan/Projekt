@@ -3,8 +3,8 @@ export let profile = []
 export const register = () => {
     const j = document.getElementById("password")
     if (j.value == document.getElementById("password_again").value) {
-        jelszo = j.value;
-        nev = document.getElementById("name").value;
+        let jelszo = j.value;
+        let nev = document.getElementById("name").value;
         document.getElementById("error").style = "visibility: hidden";
         //TEST
         window.alert("Sikeres regisztráció")
@@ -20,6 +20,23 @@ export const register = () => {
         name: nev,
         password: jelszo
     }
-    profile.push(new_profile)
+async function exportToDatabase() {
+  try {
+    const response = await fetch('http://localhost:3000/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(new_profile)
+    });
+
+    const result = await response.json();
+    console.log(result);
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+}
+
+exportToDatabase();
+
+
 
 }

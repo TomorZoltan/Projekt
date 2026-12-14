@@ -7,9 +7,10 @@ app.use(cors());
 
 const db = require('./database');
 
-/*const username = profile[0].name;
+const Register = () => {
+const username = profile[profile.length+1].name;
 const email = 'peter@gmail.com';
-const jelszo = profile[0].password*/
+const jelszo = profile[profile.length+1].password
 
 /*db.execute(
     'INSERT INTO felhasznalo (nev, email,jelszo) VALUES (?, ?, ?)',
@@ -22,7 +23,7 @@ const jelszo = profile[0].password*/
 
         console.log('Sikeres beszúrás!', results.insertId);
     }
-);*/
+);*/}
 app.get('/api/felhasznalok', (req, res) => {
     db.query('SELECT * FROM felhasznalo', (err, results) => {
         if (err) {

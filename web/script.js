@@ -1,6 +1,7 @@
 import { hazak } from "./javascript/hazak.js";
 import { login_page, register_page, profile_page, home_page } from "./javascript/pages.js";
-
+import { register } from "./register.js";
+let bejelentkezve = false;
 
 const main = document.getElementById("main")
 
@@ -50,10 +51,15 @@ function main_load() {
 }
 
 function login_load() {
-    main.innerHTML = login_page;
-    document.getElementById("login_btn").addEventListener("click", ()=>{
-   login()
-})
+    if (bejelentkezve) {
+        console.log("Anyád!")
+    }
+    else{
+        main.innerHTML = login_page;
+        document.getElementById("login_btn").addEventListener("click", ()=>{
+       login()})
+    }
+
 }
 
 function house_load(object) {
@@ -94,6 +100,8 @@ const login = ()=>{
         if (element.nev == document.getElementById("login_name").value) {
             if (element.jelszo == document.getElementById("login_password").value) {
                     document.getElementById("felhasznalo_profil").innerHTML = element.nev
+                    main_load();
+                    bejelentkezve = true;
             }
         }
     });
