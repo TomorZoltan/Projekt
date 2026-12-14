@@ -1,5 +1,6 @@
 import { hazak } from "./javascript/hazak.js";
 import { login_page, register_page, profile_page, home_page } from "./javascript/pages.js";
+import "./javascript/adatlap.js";
 
 
 const main = document.getElementById("main")
