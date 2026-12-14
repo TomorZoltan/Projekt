@@ -1,14 +1,15 @@
 const express = require("express")
-//const cors = require('cors');
+const cors = require('cors');
 const app = express()
+app.use(cors());
 
-import { profile, register } from "../web/register.js";
+//import { profile, register } from "../web/register.js";
 
 const db = require('./database');
 
-const username = profile[0].name;
+/*const username = profile[0].name;
 const email = 'peter@gmail.com';
-const jelszo = profile[0].password
+const jelszo = profile[0].password*/
 
 /*db.execute(
     'INSERT INTO felhasznalo (nev, email,jelszo) VALUES (?, ?, ?)',
